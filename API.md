@@ -73,4 +73,33 @@ example below
 | 5 | Invalid message signature |
 | 6 | User login token has been expired |
 
+## Request Security
+
+In order to ascertain the security of incoming request, the partner service is expected to verify the genuinity and authenticity of every request by verifying the value of the request header 
+X-Quickplay-Signature which is passed along with every request.
+The verification should be done using the OpenSSL verification.
+The sample below shows the signature creation.
+
+### PHP Sample
+```
+protected function signRequest($data) {
+    if(!$this->privateKeyPath || !file_exists($this->privateKeyPath)) {
+        return '';
+    }
+
+    // encode request data to json string
+    $data = yii\helpers\Json::encode($data);
+    $pkeyid = openssl_pkey_get_private(file_get_contents($this->privateKeyPath));
+    $r = openssl_sign($data, $signature, $pkeyid);
+
+    if($r == true) {
+        return base64_encode($signature);
+    }
+
+    return '';
+}
+```
+
+
+
 
