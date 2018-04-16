@@ -22,3 +22,55 @@ Every request contains the following fields.
 Every request must return a successful response with http code 200 according to the structure described below :
 
 ## Success Response
+ 
+| Field | Type | Mandatory | Description |
+| ----- | -----| -------- | -------------|
+| data | JSON Object | Yes | Successful response envelope |
+| id | String | Yes | User ID | 
+| balance | Number | Yes | User balance |
+| username | String | Yes | User name |
+
+example below
+
+```
+{
+  "data": {
+    "id": "555",
+    "balance": 100,
+    "username": "Testuser"
+  }
+}
+```
+
+Requests ending with errors must return an error response with the code 400 according to the structure described below :
+
+## Error Response
+| Field | Type | Mandatory | Description |
+| ----- | -----| -------- | -------------|
+| error | JSON Object | Yes | Failed request response envelope |
+| code | Number | Yes | An error code |
+| message | String | Yes | Error description|
+
+example below
+
+```
+{
+  "error": {
+    "code": "2",
+    "message": "Invalid user provided"
+  }
+}
+```
+
+### Error codes
+
+| Code | Description |
+| ----- | ---------- |
+| 1 | Invalid partner name provided |
+| 2 | Invalid token provided |
+| 3 | Invalid user provided |
+| 4 | Insufficient user funds |
+| 5 | Invalid message signature |
+| 6 | User login token has been expired |
+
+
