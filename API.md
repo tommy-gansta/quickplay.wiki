@@ -250,13 +250,14 @@ Landing QuickPlay on your site is as easy as creating an Iframe and pointing the
 https://quickplay.rotocurve.com/site/[partner]/[token]
 
 **Parameters**
+
 | Field | Type |Mandatory | Description |
 | ------ | ----- | ----- | ------- |
 | partner | String  | Yes | mycompany |
 | token | String | Yes | unique user token: qweqwe123 |
 
 **Sample**
-<iframe src="https://quickplay.rotocurve.com/site/draftm/qweqwe123"></iframe>
+`<iframe src="https://quickplay.rotocurve.com/site/draftm/qweqwe123"></iframe>`
 
 Currently it’s http://67.207.90.201/site/aqusd/123
 
