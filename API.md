@@ -111,10 +111,18 @@ wBPViAOvGQ8AQuw9IwIDAQAB
 -----END PUBLIC KEY-----
 ```
 
-## Authentication request (auth)
-### `POST /auth`
+**! Partner service should decline a request and response with the appropriate error message in such scenario where the key verification failed.**
 
-Paramerter data[token] - user token for authorization
+
+## Authentication request (auth)
+### `POST http://partner_endpoint_url/auth`
+
+### Request
+| Field | Type |Mandatory | Description |
+| ------ | ----- | ----- | ------- |
+| data | Array | Yes | container for data |
+| token | String | Yes | The token for the request |
+
 
 Sample Request
 ```
@@ -137,9 +145,13 @@ Sample Response
 ```
 
 ## Get user details
-### `POST /user-details`
+### `POST http://partner_endpoint_url/user-details`
 
-Paramerter data[user_id] - requested user
+### Request
+| Field | Type |Mandatory | Description |
+| ------ | ----- | ----- | ------- |
+| data | Array | Yes | container for data |
+| user_id| String | Yes | Player (requested user of the Partner’s site) |
 
 Sample Request
 ```
@@ -160,21 +172,22 @@ Sample Response
 }
 ```
 
-## Transaction for win, cancel, rollback
-### `POST /transaction`
+## Transaction for enter/join, win, cancel contest and rollback
+### `POST http://partner_endpoint_url/transaction`
 
-Paramerter in data array:
-* partner
-* token (token is ignored for win / cancel contest - if not preserved )
-* user
-* type - 0 - enter contest; 1 - win contest ; 2 - cancel contest; 3 - rollback; 
-* amount
-* contest_id
-* transaction_id - unique number
-* reference (transaction_id) - only for 3 - rollback
+### Request
+| Field | Type |Mandatory | Description |
+| ------ | ----- | ----- | ------- |
+| data | Array | Yes | container for data |
+| user_id| String | Yes | Player (requested user of the Partner’s site) |
+| token | String | No |  |
+| type | Number | Yes | 0 - enter/create contest; 1 - win contest ; 2 - cancel contest; 3 - rollback |
+| amount | Number | Yes |  |
+| contest_id | Number | Yes | Contest ID in QuickPlay |
+| transaction_id | String | Yes | Transaction ID |
+| reference (transaction_id) | String | No | identifier of the transaction to be rolled back |
 
-
-Sample Request
+**Sample Request for “create/enter contest”**
 ```
 curl --request POST \
   --url 'http://partner_endpoint_url/user-details' \
@@ -185,8 +198,7 @@ curl --request POST \
 		"type": 0, 
 		"amount": 100,
 		"contest_id": 523,
-		"transaction_id": "awq8az1q2x",
-		"reference": "awq8az1q2x",
+		"transaction_id": "awq8az1q2x"
 	}}'
 ```
 
@@ -200,4 +212,53 @@ Sample Response
     }
 }
 ```
+
+**Sample Request for “rollback”** for case if while entering the contest an error has occurred on the side of QP
+```
+curl --request POST \
+  --url 'http://partner_endpoint_url/user-details' \
+  --header 'x-quickplay-signature: YXNkYXNkYXNkYXNxMHUxMDIzNGpraDMyNGk5eTEzOXV5NDFqazIzaDEyOTgzeTEyODkz'
+  --data '{"data":
+	{
+		"user_id":555, 
+		"type": 3, 
+		"amount": 100,
+		"contest_id": 523,
+		"transaction_id": "awq8az1q2x",
+		"reference": "awq8az1q2x"
+	}}'
+```
+
+Sample Response
+```
+{
+    "data": {
+        "id": "555",
+        "balance": 100,
+        "username": "Test user"
+    }
+}
+```
+
+
+## Embed QuickPlay
+
+Landing QuickPlay on your site is as easy as creating an Iframe and pointing the source of the iframe to QuickPlay's url and specifying the various preferences intended for your game client.
+
+### Url Schema
+
+https://quickplay.rotocurve.com/site/[partner]/[token]
+
+**Parameters**
+| Field | Type |Mandatory | Description |
+| ------ | ----- | ----- | ------- |
+| partner | String  | Yes | mycompany |
+| token | String | Yes | unique user token: qweqwe123 |
+
+**Sample**
+<iframe src="https://quickplay.rotocurve.com/site/draftm/qweqwe123"></iframe>
+
+Currently it’s http://67.207.90.201/site/aqusd/123
+
+
 
