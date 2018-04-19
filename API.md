@@ -7,8 +7,8 @@ Partner is expected to provide a service URL for QP operations, the service url 
 ## Request Overview 
 The following are true for all requests made to the partner service.
 * Request is in standard JSON format
-* Requests uses the standard HTTP POST method.
-* Request are signed based on the payload contained in the request, which the Partner is expected to verify with the secure key provided.
+* Request uses the standard HTTP POST method.
+* Requests are signed based on the payload contained in the request, which the Partner is expected to verify with the secure key provided.
 * Every request to the partner wallet service is expected return the following response structure.
 
 Every request contains the following fields.
@@ -190,7 +190,7 @@ Sample Response
 **Sample Request for “create/enter contest”**
 ```
 curl --request POST \
-  --url 'http://partner_endpoint_url/user-details' \
+  --url 'http://partner_endpoint_url/transaction' \
   --header 'x-quickplay-signature: YXNkYXNkYXNkYXNxMHUxMDIzNGpraDMyNGk5eTEzOXV5NDFqazIzaDEyOTgzeTEyODkz'
   --data '{"data":
 	{
@@ -216,7 +216,7 @@ Sample Response
 **Sample Request for “rollback”** for case if while entering the contest an error has occurred on the side of QP
 ```
 curl --request POST \
-  --url 'http://partner_endpoint_url/user-details' \
+  --url 'http://partner_endpoint_url/transaction' \
   --header 'x-quickplay-signature: YXNkYXNkYXNkYXNxMHUxMDIzNGpraDMyNGk5eTEzOXV5NDFqazIzaDEyOTgzeTEyODkz'
   --data '{"data":
 	{
@@ -225,7 +225,7 @@ curl --request POST \
 		"amount": 100,
 		"contest_id": 523,
 		"transaction_id": "awq8az1q2x",
-		"reference": "awq8az1q2x"
+		"reference": "xiu7hkujh8"
 	}}'
 ```
 
