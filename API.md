@@ -66,12 +66,13 @@ example below
 
 | Code | Description |
 | ----- | ---------- |
-| 1 | Invalid partner name provided |
-| 2 | Invalid token provided |
-| 3 | Invalid user provided |
-| 4 | Insufficient user funds |
-| 5 | Invalid message signature |
-| 6 | User login token has been expired |
+| 1 | General error |
+| 2 | Invalid partner name provided |
+| 3 | Invalid token provided |
+| 4 | Invalid user provided |
+| 5 | Insufficient user funds |
+| 6 | Invalid message signature |
+| 7 | User login token has been expired |
 
 ## Request Security
 
