@@ -182,7 +182,7 @@ Sample Response
 | ------ | ----- | ----- | ------- |
 | data | Array | Yes | container for data |
 | user_id| String | Yes | Player (requested user of the Partner’s site) |
-| token | String | No |  |
+| token | String | No | User access token |
 | type | Number | Yes | 0 - enter/create contest; 1 - win contest ; 2 - cancel contest; 3 - rollback |
 | amount | Number | Yes |  |
 | validatetoken | Number | Yes | 0 - do not validate token, 1 - validate token |
