@@ -131,7 +131,7 @@ curl --request POST \
   --url 'http://partner_endpoint_url/auth' \
   --header 'token: qweqwe123' \
   --header 'x-quickplay-signature: YXNkYXNkYXNkYXNxMHUxMDIzNGpraDMyNGk5eTEzOXV5NDFqazIzaDEyOTgzeTEyODkz' \
-  --data '{"data":{"token":"qweqwe123"}}'
+  --data '{"token":"qweqwe123"}'
 ```
 
 Sample Response
@@ -145,7 +145,7 @@ Sample Response
 }
 ```
 
-## Get user details
+## Get user balance
 ### `POST http://partner_endpoint_url/balance`
 
 ### Request
@@ -160,7 +160,7 @@ Sample Request
 curl --request POST \
   --url 'http://partner_endpoint_url/balance' \
   --header 'x-quickplay-signature: YXNkYXNkYXNkYXNxMHUxMDIzNGpraDMyNGk5eTEzOXV5NDFqazIzaDEyOTgzeTEyODkz'
-  --data '{"data":{"user_id":555, "token":"qweqwe123"}}'
+  --data '{"user_id":555, "token":"qweqwe123"}'
 ```
 
 Sample Response
@@ -195,15 +195,14 @@ Sample Response
 curl --request POST \
   --url 'http://partner_endpoint_url/transaction' \
   --header 'x-quickplay-signature: YXNkYXNkYXNkYXNxMHUxMDIzNGpraDMyNGk5eTEzOXV5NDFqazIzaDEyOTgzeTEyODkz'
-  --data '{"data":
-	{
+  --data '{
 		"user_id":555, 
 		"type": 0, 
 		"amount": 100,
                 "validatetoken ": 1,
 		"contest_id": 523,
 		"transaction_id": "awq8az1q2x"
-	}}'
+	}'
 ```
 
 Sample Response
@@ -222,8 +221,7 @@ Sample Response
 curl --request POST \
   --url 'http://partner_endpoint_url/transaction' \
   --header 'x-quickplay-signature: YXNkYXNkYXNkYXNxMHUxMDIzNGpraDMyNGk5eTEzOXV5NDFqazIzaDEyOTgzeTEyODkz'
-  --data '{"data":
-	{
+  --data '{
 		"user_id":555, 
 		"type": 3, 
 		"amount": 100,
@@ -231,7 +229,7 @@ curl --request POST \
                 "validatetoken ": 0,
 		"transaction_id": "awq8az1q2x",
 		"reference": "xiu7hkujh8"
-	}}'
+	}'
 ```
 
 Sample Response
