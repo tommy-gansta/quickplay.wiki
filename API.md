@@ -146,20 +146,21 @@ Sample Response
 ```
 
 ## Get user details
-### `POST http://partner_endpoint_url/user-details`
+### `POST http://partner_endpoint_url/balance`
 
 ### Request
 | Field | Type |Mandatory | Description |
 | ------ | ----- | ----- | ------- |
 | data | Array | Yes | container for data |
 | user_id| String | Yes | Player (requested user of the Partner’s site) |
+| token | String | Yes | The token for the request |
 
 Sample Request
 ```
 curl --request POST \
-  --url 'http://partner_endpoint_url/user-details' \
+  --url 'http://partner_endpoint_url/balance' \
   --header 'x-quickplay-signature: YXNkYXNkYXNkYXNxMHUxMDIzNGpraDMyNGk5eTEzOXV5NDFqazIzaDEyOTgzeTEyODkz'
-  --data '{"data":{"user_id":555}}'
+  --data '{"data":{"user_id":555, "token":"qweqwe123"}}'
 ```
 
 Sample Response
