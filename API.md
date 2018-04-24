@@ -184,6 +184,7 @@ Sample Response
 | token | String | No |  |
 | type | Number | Yes | 0 - enter/create contest; 1 - win contest ; 2 - cancel contest; 3 - rollback |
 | amount | Number | Yes |  |
+| validatetoken | Number | Yes | 0 - do not validate token, 1 - validate token |
 | contest_id | Number | Yes | Contest ID in QuickPlay |
 | transaction_id | String | Yes | Transaction ID |
 | reference (transaction_id) | String | No | identifier of the transaction to be rolled back |
@@ -198,6 +199,7 @@ curl --request POST \
 		"user_id":555, 
 		"type": 0, 
 		"amount": 100,
+                "validatetoken ": 1,
 		"contest_id": 523,
 		"transaction_id": "awq8az1q2x"
 	}}'
@@ -225,6 +227,7 @@ curl --request POST \
 		"type": 3, 
 		"amount": 100,
 		"contest_id": 523,
+                "validatetoken ": 0,
 		"transaction_id": "awq8az1q2x",
 		"reference": "xiu7hkujh8"
 	}}'
