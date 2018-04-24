@@ -34,7 +34,7 @@ example below
 
 ```
 {
-  "data": {
+  "success": {
     "id": "555",
     "balance": 100,
     "username": "Testuser"
@@ -137,7 +137,7 @@ curl --request POST \
 Sample Response
 ```
 {
-  "data": {
+  "success": {
     "id": "111",
     "balance": 100,
     "username": "Superman1"
@@ -166,7 +166,7 @@ curl --request POST \
 Sample Response
 ```
 {
-  "data": {
+  "success": {
     "id": "111",
     "balance": 100,
     "username": "Superman1"
@@ -208,7 +208,7 @@ curl --request POST \
 Sample Response
 ```
 {
-    "data": {
+    "success": {
         "id": "555",
         "balance": 100,
         "username": "Test user"
@@ -235,7 +235,7 @@ curl --request POST \
 Sample Response
 ```
 {
-    "data": {
+    "success": {
         "id": "555",
         "balance": 100,
         "username": "Test user"
