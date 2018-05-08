@@ -129,7 +129,6 @@ Sample Request
 ```
 curl --request POST \
   --url 'http://partner_endpoint_url/auth' \
-  --header 'token: qweqwe123' \
   --header 'x-quickplay-signature: YXNkYXNkYXNkYXNxMHUxMDIzNGpraDMyNGk5eTEzOXV5NDFqazIzaDEyOTgzeTEyODkz' \
   --data '{"token":"qweqwe123"}'
 ```
